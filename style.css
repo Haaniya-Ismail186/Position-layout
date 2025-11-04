@@ -1,0 +1,224 @@
+/* ==== BASIC PAGE SETUP ==== */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(270deg, #f9d423, #ff4e50, #24c6dc);
+  background-size: 600% 600%;
+  animation: gradientMove 10s ease infinite;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+/* Animated Gradient Background */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==== HEADER (Fixed) ==== */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 15px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #f9d423;
+  text-shadow: 0 0 8px #f9d423;
+}
+
+/* ==== SIDEBAR (Sticky) ==== */
+.sidebar {
+  position: sticky;
+  top: 90px;
+  width: 190px;
+  background: rgba(222, 237, 237, 0.95);
+  border-radius: 12px;
+  margin: 110px 15px;
+  padding: 18px;
+  box-shadow: 0 4px 15px rgba(4, 2, 2, 0.999);
+  animation: fadeIn 1.2s ease;
+}
+
+.sidebar a {
+  display: block;
+  padding: 10px 12px;
+  color: #463752;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.sidebar a:hover {
+  background: linear-gradient(90deg, #648d93, #646184b3);
+  color: rgba(38, 60, 84, 0.723);
+  transform: translateX(6px);
+}
+
+/* ==== MAIN CONTENT ==== */
+main {
+  margin-left: 240px;
+  margin-top: 120px;
+  padding: 20px;
+  animation: fadeIn 1s ease;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 40px;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ==== RECIPE CARDS ==== */
+.recipe-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.card {
+  background: white;
+  border-radius: 15px;
+  width: 280px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 15px 15px 0 0;
+  transition: transform 0.4s ease;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+  margin: 10px;
+  color: #24c6dc;
+  font-size: 1.2em;
+}
+
+.card p {
+  margin: 0 10px 15px 10px;
+  color: #444;
+}
+
+/* ==== POSITION TYPES ==== */
+.static-box { position: static; }
+.relative-box { position: relative; top: 5px; left: 5px; }
+.absolute-box { position: relative; } /* fixed for layout */
+
+/* ==== CLICKABLE NUTRITION BOX TABLE ==== */
+.nutrition-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 15px;
+  margin-top: 30px;
+}
+
+.nutrition-table tr {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.nutrition-table th {
+  background: #24c6dc;
+  color: white;
+  padding: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-radius: 12px 12px 0 0;
+}
+
+.nutrition-table td {
+  padding: 14px;
+  text-align: center;
+  color: #333;
+  border-bottom: 1px solid #eee;
+}
+
+.nutrition-table tr:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  background: linear-gradient(135deg, #f9d423, #24c6dc);
+  color: white;
+}
+
+.nutrition-table tr:hover td {
+  border-bottom-color: transparent;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.85);
+  color: white;
+  padding: 12px;
+  margin-top: 60px;
+  border-top: 3px solid #f9d423;
+  letter-spacing: 0.5px;
+}
+
+/* ==== ANIMATIONS ==== */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==== RESPONSIVE ==== */
+@media (max-width: 900px) {
+  main { margin-left: 0; margin-top: 100px; }
+  .sidebar { display: none; }
+  .recipe-cards { flex-direction: column; align-items: center; }
+  header h2 { font-size: 20px; }
+  nav a { margin: 0 8px; font-size: 14px; }
+}
+
+
+
+
+
